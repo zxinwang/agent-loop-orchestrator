@@ -1,0 +1,59 @@
+{
+  "version": "2.1-git",
+  "run_id": "exp-demo-001",
+  "work_dir": "<WORKTREE_DIR>",
+  "source_work_dir": "<WORK_DIR>",
+  "control_dir": "<CONTROL_DIR>",
+  "handoff_rel": ".agent_loop_handoff",
+  "max_rounds": 3,
+  "worker_timeout_sec": 300,
+  "verifier_timeout_sec": 120,
+  "git": {
+    "enabled": true,
+    "mode_requested": "auto",
+    "source_repo_root": "<WORK_DIR>",
+    "source_work_dir": "<WORK_DIR>",
+    "source_subdir_rel": ".",
+    "source_branch": "main",
+    "base_commit": "<RECORDED_AT_INIT>",
+    "worktree_root": "<WORKTREE_DIR>",
+    "worktree_work_dir": "<WORKTREE_DIR>",
+    "branch": "agent-loop/exp-demo-001",
+    "large_file_threshold_bytes": 10485760,
+    "snapshot_exclude": []
+  },
+  "worker": {
+    "mode": "codex",
+    "executable": "codex",
+    "sandbox": "workspace-write",
+    "approval_policy": "never",
+    "extra_args": [],
+    "custom_argv": null
+  },
+  "verifier": {
+    "argv": [
+      "python",
+      "{control_dir}/verifier/verify.py",
+      "{work_dir}"
+    ],
+    "cwd": "work_dir"
+  },
+  "guard": {
+    "protected": [
+      "data/**",
+      "tests/frozen/**"
+    ],
+    "allow_modify": [
+      "src/**"
+    ],
+    "allow_outputs": [
+      "outputs/**"
+    ],
+    "ignore_noise": [
+      "**/__pycache__/**",
+      "**/*.pyc",
+      "**/*.pyo",
+      "**/.pytest_cache/**"
+    ]
+  }
+}

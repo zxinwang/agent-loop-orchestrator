@@ -1,0 +1,41 @@
+# Python bytecode & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Agent Loop runtime state, control zones, handoff dirs & worktrees
+.agent_loop/
+.agent_loop_handoff/
+.agent_loop_control/
+.agent_loop_worktrees/
+run.lock
+state.json
+guard_report.json
+result.json
+outputs_manifest.json
+archived_outputs/
+*.log
+*.patch
+
+# Local & sensitive configs
+.env
+.env.*
+config.local.json
+*.pem
+*.key
+*secret*
+*credential*
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
